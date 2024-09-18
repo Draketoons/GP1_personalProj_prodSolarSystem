@@ -7,18 +7,24 @@ public class Planet : MonoBehaviour
     public int resolution = 10;
     int meshObjIndex = 0;
 
+    public ShapeSettings shapeSettings;
+    public ColorSettings colorSettings;
+
+    ShapeGen shapeGenerator;
+
     [SerializeField, HideInInspector]
     MeshFilter[] meshFilters;
     TerrainFace[] faces;
 
     private void OnValidate()
     {
-        InititalizePlanet();
-        GenerateMesh();
+        GeneratePlanet();
     }
 
     void InititalizePlanet()
     {
+        shapeGenerator = new ShapeGen(shapeSettings);
+
         if(meshFilters == null || meshFilters.Length == 0)
         {
             meshFilters = new MeshFilter[6];
@@ -40,8 +46,27 @@ public class Planet : MonoBehaviour
                 meshFilters[i].sharedMesh = new Mesh();
             }
 
-            faces[i] = new TerrainFace(meshFilters[i].sharedMesh, resolution, directions[i]);
+            faces[i] = new TerrainFace(shapeGenerator, meshFilters[i].sharedMesh, resolution, directions[i]);
         }
+    }
+
+    public void GeneratePlanet()
+    {
+        InititalizePlanet();
+        GenerateMesh();
+        GenerateColor();
+    }
+
+    public void OnShapeSettingsUpdated()
+    {
+        InititalizePlanet();
+        GenerateMesh();
+    }
+
+    public void onColorSettingsUpdated()
+    {
+        InititalizePlanet();
+        GenerateColor();
     }
 
     void GenerateMesh()
@@ -49,6 +74,14 @@ public class Planet : MonoBehaviour
         foreach (TerrainFace face in faces)
         {
             face.ConstructMesh();
+        }
+    }
+
+    void GenerateColor()
+    {
+        foreach(MeshFilter filter in meshFilters)
+        {
+            filter.GetComponent<MeshRenderer>().sharedMaterial.color = colorSettings.color;
         }
     }
 }
