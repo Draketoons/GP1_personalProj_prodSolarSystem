@@ -9,7 +9,8 @@ public class Planet : MonoBehaviour
     public ShapeSettings shapeSettings;
     public ColorSettings colorSettings;
 
-    ShapeGen shapeGenerator;
+    ShapeGen shapeGenerator = new ShapeGen();
+    ColorGen colorGenerator = new ColorGen();
 
     [SerializeField, HideInInspector]
     MeshFilter[] meshFilters;
@@ -22,7 +23,8 @@ public class Planet : MonoBehaviour
 
     void InititalizePlanet()
     {
-        shapeGenerator = new ShapeGen(shapeSettings);
+        shapeGenerator.UpdateSettings(shapeSettings);
+        colorGenerator.UpdateSettings(colorSettings);
 
         if(meshFilters == null || meshFilters.Length == 0)
         {
@@ -72,17 +74,26 @@ public class Planet : MonoBehaviour
 
     void GenerateMesh()
     {
-        foreach (TerrainFace face in faces)
+        for (int i = 0;i < 6; i++)
         {
-            face.ConstructMesh();
+            if (meshFilters[i].gameObject.activeSelf)
+            {
+                faces[i].ConstructMesh();
+            }
         }
+
+        colorGenerator.UpdateElevation(shapeGenerator.elevMinMax);
     }
 
     void GenerateColor()
     {
-        foreach(MeshFilter filter in meshFilters)
+        colorGenerator.UpdateColors();
+        for (int i = 0; i < 6; i++)
         {
-            filter.GetComponent<MeshRenderer>().sharedMaterial.color = colorSettings.color;
+            if (meshFilters[i].gameObject.activeSelf)
+            {
+                faces[i].UpdateUV(colorGenerator);
+            }
         }
     }
 }

@@ -7,7 +7,7 @@ public class ShapeGen
     INoiseFilter[] noiseFilters;
     public MinMax elevMinMax;
 
-    public ShapeGen(ShapeSettings settings)
+    public void UpdateSettings(ShapeSettings settings)
     {
         this.shapeSettings = settings;
         noiseFilters = new INoiseFilter[settings.noiseLayers.Length];
@@ -43,7 +43,6 @@ public class ShapeGen
         }
         elevation = shapeSettings.planetRadius * (1 + elevation);
         elevMinMax.AddValue(elevation);
-
-        return pointOnUnitSphere * shapeSettings.planetRadius * (1 + elevation);
+        return pointOnUnitSphere * elevation;
     }
 }
