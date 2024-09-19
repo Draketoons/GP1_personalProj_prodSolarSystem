@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d883d3ee1c3d222429ae82ba3ca8414f, type: 3}
   m_Name: Color
   m_EditorClassIdentifier: 
-  color: {r: 1, g: 0.043396115, b: 0.11187751, a: 0}
+  color: {r: 1, g: 0, b: 0.06844187, a: 0}
+  planetMaterial: {fileID: 2100000, guid: 6a523210af1eec74d94446d9f0ea8d65, type: 2}
