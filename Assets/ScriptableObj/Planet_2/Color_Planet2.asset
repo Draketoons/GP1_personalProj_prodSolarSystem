@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d883d3ee1c3d222429ae82ba3ca8414f, type: 3}
+  m_Name: Color_Planet2
+  m_EditorClassIdentifier: 
+  DataID: 
+  planetMaterial: {fileID: 2100000, guid: 6a523210af1eec74d94446d9f0ea8d65, type: 2}
+  gradient:
+    serializedVersion: 2
+    key0: {r: 0.85660374, g: 0.5414382, b: 0.7518028, a: 1}
+    key1: {r: 0.7433963, g: 0.464272, b: 0.62052685, a: 1}
+    key2: {r: 0.44738334, g: 0.77207667, b: 0.8037735, a: 0}
+    key3: {r: 0.025604067, g: 0.9666034, b: 0.8029092, a: 0}
+    key4: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 0}
+    key5: {r: 1, g: 1, b: 1, a: 0}
+    key6: {r: 0.18396229, g: 0.63699734, b: 1, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 5628
+    ctime2: 12413
+    ctime3: 19506
+    ctime4: 38550
+    ctime5: 64957
+    ctime6: 65342
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: 0
+    m_NumColorKeys: 7
+    m_NumAlphaKeys: 2

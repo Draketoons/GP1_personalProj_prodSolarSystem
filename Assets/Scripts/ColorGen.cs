@@ -20,8 +20,12 @@ public class ColorGen
         */
     }
 
-    public void UpdateElevation(MinMax elevMinMax)
+    public void UpdateElevation(MinMax elevMinMax, Planet planet)
     {
+        if ( planet.updateOnValidate )
+        {
+            colorSettings.planetMaterial = planet.planetTestingMaterial;
+        }
         colorSettings.planetMaterial.SetVector("_elevationMinMax", new Vector4(elevMinMax.Min, elevMinMax.Max));
     }
 

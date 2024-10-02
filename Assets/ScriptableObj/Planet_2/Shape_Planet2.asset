@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2640cfe693750f14b8126f9ba7121cdc, type: 3}
+  m_Name: Shape_Planet2
+  m_EditorClassIdentifier: 
+  DataID: 
+  planetRadius: 1
+  noiseLayers:
+  - enabled: 1
+    useFirstLayerAsMask: 0
+    noiseSettings:
+      filterType: 0
+      strength: 0.04
+      noiseLayerCount: 4
+      baseRoughness: 0.22
+      roughness: 2.7
+      persistance: 0.48
+      minValue: 0.89
+      weightMultiplier: 0.8
+  - enabled: 1
+    useFirstLayerAsMask: 1
+    noiseSettings:
+      filterType: 0
+      strength: 0.42
+      noiseLayerCount: 4.09
+      baseRoughness: 1.59
+      roughness: 2.2
+      persistance: 0.67
+      minValue: 0
+      weightMultiplier: 1.05
+  - enabled: 1
+    useFirstLayerAsMask: 1
+    noiseSettings:
+      filterType: 1
+      strength: -1.18
+      noiseLayerCount: 4
+      baseRoughness: 1.4
+      roughness: 4.16
+      persistance: 0.5
+      minValue: 0
+      weightMultiplier: 0.8

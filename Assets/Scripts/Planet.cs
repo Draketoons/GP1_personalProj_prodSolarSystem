@@ -4,10 +4,16 @@ using System.Collections.Generic;
 
 public class Planet : MonoBehaviour
 {
+    [SerializeField] private string mPlanetID = "New Planet"; 
+
     public int resolution = 10;
+    public Vector3 noiseCoordinate;
+    public bool updateOnValidate = false;
 
     public ShapeSettings shapeSettings;
     public ColorSettings colorSettings;
+    public Shader planetTestingShader;
+    public Material planetTestingMaterial;
 
     ShapeGen shapeGenerator = new ShapeGen();
     ColorGen colorGenerator = new ColorGen();
@@ -18,12 +24,28 @@ public class Planet : MonoBehaviour
 
     private void OnValidate()
     {
+        if (updateOnValidate)
+        {
+            GeneratePlanet();
+        }
+    }
+
+    private void Start()
+    {
         GeneratePlanet();
+    }
+
+    [ContextMenu("Generate Planet")]
+    public void GeneratePlanet()
+    {
+        InititalizePlanet();
+        GenerateMesh();
+        GenerateColor();
     }
 
     void InititalizePlanet()
     {
-        shapeGenerator.UpdateSettings(shapeSettings);
+        shapeGenerator.UpdateSettings(shapeSettings, this);
         colorGenerator.UpdateSettings(colorSettings);
 
         if(meshFilters == null || meshFilters.Length == 0)
@@ -53,13 +75,6 @@ public class Planet : MonoBehaviour
         }
     }
 
-    public void GeneratePlanet()
-    {
-        InititalizePlanet();
-        GenerateMesh();
-        GenerateColor();
-    }
-
     public void OnShapeSettingsUpdated()
     {
         InititalizePlanet();
@@ -82,12 +97,19 @@ public class Planet : MonoBehaviour
             }
         }
 
-        colorGenerator.UpdateElevation(shapeGenerator.elevMinMax);
+        colorGenerator.UpdateElevation(shapeGenerator.elevMinMax, this);
     }
 
     void GenerateColor()
     {
         colorGenerator.UpdateColors();
+
+        if (updateOnValidate)
+        {
+            Material newMat = planetTestingMaterial;
+            newMat.shader = planetTestingShader;
+        }
+
         for (int i = 0; i < 6; i++)
         {
             if (meshFilters[i].gameObject.activeSelf)
@@ -97,3 +119,27 @@ public class Planet : MonoBehaviour
         }
     }
 }
+
+/*
+    public class PlanetShapeSettings
+    {
+        public string DataID = "";
+        public float planetRadius = 1f;
+        public NoiseLayer[] noiseLayers;
+
+        [System.Serializable]
+        public class NoiseLayer
+        {
+            public bool enabled = true;
+            public bool useFirstLayerAsMask;
+            public NoiseSettings noiseSettings;
+        }
+    }
+
+    public class PlanetColorSettings
+    {
+        public string DataID = "";
+        public Material planetMaterial;
+        public Gradient gradient;
+    }
+*/

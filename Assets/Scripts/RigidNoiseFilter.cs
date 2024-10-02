@@ -2,12 +2,14 @@ using UnityEngine;
 
 public class RigidNoiseFilter : INoiseFilter
 {
+    Planet planet;
     NoiseSettings settings;
     Noise noise = new Noise();
 
-    public RigidNoiseFilter(NoiseSettings settings)
+    public RigidNoiseFilter(NoiseSettings settings, Planet planet)
     {
         this.settings = settings;
+        this.planet = planet;
     }
 
     public float Evaluate(Vector3 point)
@@ -19,7 +21,7 @@ public class RigidNoiseFilter : INoiseFilter
 
         for (int i = 0; i < settings.noiseLayerCount; i++)
         {
-            float v = 1 - Mathf.Abs(noise.Evaluate(point * frequency + settings.noiseCoordinate));
+            float v = 1 - Mathf.Abs(noise.Evaluate(point * frequency + planet.noiseCoordinate));
             v *= v;
             v *= weight;
             weight = v * settings.weightMultiplier;

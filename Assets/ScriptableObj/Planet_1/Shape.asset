@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2640cfe693750f14b8126f9ba7121cdc, type: 3}
   m_Name: Shape
   m_EditorClassIdentifier: 
+  DataID: 
   planetRadius: 1
   noiseLayers:
   - enabled: 1
     useFirstLayerAsMask: 0
     noiseSettings:
       filterType: 0
-      strength: 0.09
+      strength: 0.03
       noiseLayerCount: 4
-      baseRoughness: -0.37
+      baseRoughness: 0.22
       roughness: 2.7
       persistance: 0.48
-      noiseCoordinate: {x: 0.25, y: 0, z: 0}
-      minValue: 0.86
+      minValue: 1
       weightMultiplier: 0.8
-  - enabled: 0
+  - enabled: 1
     useFirstLayerAsMask: 1
     noiseSettings:
       filterType: 0
@@ -35,7 +35,6 @@ MonoBehaviour:
       baseRoughness: 1.59
       roughness: 2.2
       persistance: 0.67
-      noiseCoordinate: {x: 2.83, y: 0, z: 0}
       minValue: 0
       weightMultiplier: 1.05
   - enabled: 1
@@ -47,6 +46,5 @@ MonoBehaviour:
       baseRoughness: 1.4
       roughness: 4.16
       persistance: 0.5
-      noiseCoordinate: {x: 0, y: 0, z: 0}
       minValue: 0
       weightMultiplier: 0.8

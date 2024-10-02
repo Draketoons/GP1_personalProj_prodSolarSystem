@@ -11,7 +11,6 @@ public class NoiseSettings
     public float baseRoughness = 1;
     public float roughness = 2;
     public float persistance = 0.5f;
-    public Vector3 noiseCoordinate;
     public float minValue;
 
     public float weightMultiplier = 0.8f;

@@ -7,14 +7,14 @@ public class ShapeGen
     INoiseFilter[] noiseFilters;
     public MinMax elevMinMax;
 
-    public void UpdateSettings(ShapeSettings settings)
+    public void UpdateSettings(ShapeSettings settings, Planet planet)
     {
         this.shapeSettings = settings;
         noiseFilters = new INoiseFilter[settings.noiseLayers.Length];
 
         for (int i = 0; i < noiseFilters.Length; i++)
         {
-            noiseFilters[i] = NoiseFilterCreator.CreateNoiseFilter(settings.noiseLayers[i].noiseSettings);
+            noiseFilters[i] = NoiseFilterCreator.CreateNoiseFilter(settings.noiseLayers[i].noiseSettings, planet);
         }
         elevMinMax = new MinMax();
     }
