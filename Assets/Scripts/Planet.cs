@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class Planet : MonoBehaviour
 {
@@ -62,11 +63,13 @@ public class Planet : MonoBehaviour
             if ( meshFilters[i] == null)
             {
                 GameObject meshObj = new GameObject("mesh");
+                MeshCollider meshCollider = meshObj.AddComponent<MeshCollider>();
                 meshObj.transform.parent = transform;
 
                 meshObj.AddComponent<MeshRenderer>();
                 meshFilters[i] = meshObj.AddComponent<MeshFilter>();
                 meshFilters[i].sharedMesh = new Mesh();
+                meshCollider.sharedMesh = meshFilters[i].sharedMesh;
             }
 
             meshFilters[i].GetComponent<MeshRenderer>().sharedMaterial = colorSettings.planetMaterial;

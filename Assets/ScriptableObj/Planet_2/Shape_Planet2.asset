@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shape_Planet2
   m_EditorClassIdentifier: 
   DataID: 
-  planetRadius: 1
+  planetRadius: 400
   noiseLayers:
   - enabled: 1
     useFirstLayerAsMask: 0

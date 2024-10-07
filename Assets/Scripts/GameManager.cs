@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
 
     public void AddPlanet(Planet planetToAdd) { CurrentPlanets.Add(planetToAdd); }
 
-    private void Awake()
+    private void Start()
     {
         if (_Instance != null && this != _Instance)
         {

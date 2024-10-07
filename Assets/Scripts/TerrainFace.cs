@@ -4,6 +4,7 @@ public class TerrainFace
 {
     ShapeGen generator;
     Mesh mesh;
+
     int resolution;
     Vector3 localUp;
     Vector3 axisA;

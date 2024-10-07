@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: ShapeSettings_Planet3
   m_EditorClassIdentifier: 
   DataID: 
-  planetRadius: 1
+  planetRadius: 400
   noiseLayers:
   - enabled: 1
     useFirstLayerAsMask: 0
     noiseSettings:
       filterType: 1
-      strength: 0.02
+      strength: 0.06
       noiseLayerCount: 1
       baseRoughness: 0.98
       roughness: 3.34
