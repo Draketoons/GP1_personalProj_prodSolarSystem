@@ -10,6 +10,7 @@ public class Planet : MonoBehaviour
     public int resolution = 10;
     public Vector3 noiseCoordinate;
     public bool updateOnValidate = false;
+    public float gravityStrength = 100;
 
     public ShapeSettings shapeSettings;
     public ColorSettings colorSettings;
