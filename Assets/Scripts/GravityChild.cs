@@ -1,21 +1,25 @@
 using UnityEngine;
+using System.Collections.Generic;
 
+[RequireComponent(typeof(Rigidbody))]
 public class GravityChild : MonoBehaviour
 {
     [SerializeField] private Planet currentPlanet;
-    public Transform planetCenter;
+
     private Rigidbody rb;
-    Vector3 planetDirection;
+    [HideInInspector]
+    public Vector3 planetDirection;
     public bool gravityOn;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        rb.useGravity = false;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        if (gravityOn)
+        if (gravityOn && currentPlanet != null)
         {
             planetDirection = currentPlanet.transform.position - transform.position;
             rb.AddForce(planetDirection.normalized * currentPlanet.gravityStrength * (rb.mass) * Time.deltaTime, ForceMode.Acceleration);
