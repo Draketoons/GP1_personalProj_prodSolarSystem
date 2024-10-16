@@ -16,6 +16,12 @@ public class SPlayerController : MonoBehaviour
     float xRotation = 0.0f;
     float yRotation = 0.0f;
 
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
     private void FixedUpdate()
     {
         float vertical = Input.GetAxis("Vertical");
@@ -40,6 +46,7 @@ public class SPlayerController : MonoBehaviour
         Quaternion orientationDirection = Quaternion.FromToRotation(-transform.up, direction) * transform.rotation;
         transform.rotation = Quaternion.Slerp(transform.rotation, orientationDirection, orientationSpeed * Time.deltaTime);
         playerBody.transform.rotation = Quaternion.Slerp(transform.rotation, orientationDirection, orientationSpeed * Time.deltaTime);
-        playerCamera.transform.rotation = Quaternion.Slerp(transform.rotation, orientationDirection, orientationSpeed * Time.deltaTime) * Quaternion.Euler(xRotation, yRotation, 0); ;
+        playerCamera.transform.rotation = Quaternion.Slerp(transform.rotation, orientationDirection, orientationSpeed * Time.deltaTime) * Quaternion.Euler(xRotation, yRotation, 0);
+        orientation.rotation = Quaternion.Slerp(transform.rotation, orientationDirection, orientationSpeed * Time.deltaTime) * Quaternion.Euler(0, yRotation, 0);
     }
 }

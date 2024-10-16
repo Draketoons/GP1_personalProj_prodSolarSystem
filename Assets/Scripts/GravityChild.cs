@@ -9,20 +9,39 @@ public class GravityChild : MonoBehaviour
     private Rigidbody rb;
     [HideInInspector]
     public Vector3 planetDirection;
+    public float distanceFromCurrentPlanet;
+    public float gravityForce;
     public bool gravityOn;
 
     private void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        rb = GetComponentInChildren<Rigidbody>();
         rb.useGravity = false;
+    }
+
+    private void Update()
+    {
+        if (currentPlanet != null)
+        {
+            distanceFromCurrentPlanet = Vector3.Distance(currentPlanet.gameObject.transform.position, transform.position);
+        }
     }
 
     private void FixedUpdate()
     {
-        if (gravityOn && currentPlanet != null)
+        if (distanceFromCurrentPlanet <= currentPlanet.SOIDistance)
         {
-            planetDirection = currentPlanet.transform.position - transform.position;
-            rb.AddForce(planetDirection.normalized * currentPlanet.gravityStrength * (rb.mass) * Time.deltaTime, ForceMode.Acceleration);
+            transform.parent = currentPlanet.gameObject.transform;
+            if (gravityOn && currentPlanet != null)
+            {
+                planetDirection = currentPlanet.transform.position - transform.position;
+                gravityForce = currentPlanet.gravityStrength * rb.mass;
+                rb.AddForce(planetDirection.normalized * gravityForce * Time.deltaTime, ForceMode.Acceleration);
+            }
+        }
+        else if (distanceFromCurrentPlanet >= currentPlanet.SOIDistance)
+        {
+            transform.parent = null;
         }
     }
 }

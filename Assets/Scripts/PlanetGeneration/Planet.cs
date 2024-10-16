@@ -11,6 +11,7 @@ public class Planet : MonoBehaviour
     public Vector3 noiseCoordinate;
     public bool updateOnValidate = false;
     public float gravityStrength = 100;
+    public float SOIDistance;
 
     public ShapeSettings shapeSettings;
     public ColorSettings colorSettings;
@@ -35,6 +36,11 @@ public class Planet : MonoBehaviour
     private void Start()
     {
         GeneratePlanet();
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(transform.position, SOIDistance);
     }
 
     [ContextMenu("Generate Planet")]
@@ -63,7 +69,7 @@ public class Planet : MonoBehaviour
         {
             if ( meshFilters[i] == null)
             {
-                GameObject meshObj = new GameObject("mesh");
+                GameObject meshObj = new GameObject("terrainFace");
                 MeshCollider meshCollider = meshObj.AddComponent<MeshCollider>();
                 meshObj.transform.parent = transform;
 
@@ -71,6 +77,7 @@ public class Planet : MonoBehaviour
                 meshFilters[i] = meshObj.AddComponent<MeshFilter>();
                 meshFilters[i].sharedMesh = new Mesh();
                 meshCollider.sharedMesh = meshFilters[i].sharedMesh;
+                meshObj.tag = "PlanetFace";
             }
 
             meshFilters[i].GetComponent<MeshRenderer>().sharedMaterial = colorSettings.planetMaterial;
