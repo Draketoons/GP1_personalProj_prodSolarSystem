@@ -5,14 +5,16 @@ using Unity.VisualScripting;
 
 public class Planet : MonoBehaviour
 {
-    [SerializeField] private string mPlanetID = "New Planet"; 
+    [SerializeField] private string mPlanetID = "New Planet";
 
+    [Header("Planet Settings")]
     public int resolution = 10;
     public Vector3 noiseCoordinate;
     public bool updateOnValidate = false;
     public float gravityStrength = 100;
     public float SOIDistance;
 
+    [Header("References")]
     public ShapeSettings shapeSettings;
     public ColorSettings colorSettings;
     public Shader planetTestingShader;
@@ -22,6 +24,7 @@ public class Planet : MonoBehaviour
     ColorGen colorGenerator = new ColorGen();
 
     [SerializeField, HideInInspector]
+    SAtmosphere atmosphere;
     MeshFilter[] meshFilters;
     TerrainFace[] faces;
 
@@ -60,6 +63,18 @@ public class Planet : MonoBehaviour
         {
             meshFilters = new MeshFilter[6];
         }
+
+        /*
+        if (atmosphere == null)
+        {
+            GameObject atmosphereObj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            atmosphereObj.transform.position = transform.position;
+            atmosphereObj.transform.parent = transform;
+            atmosphere = atmosphereObj.AddComponent<SAtmosphere>();
+            Material atmosphereMat = new Material(Shader.Find("Standard"));
+            atmosphereMat.shader = Shader.Find("Planet_Atmosphere");
+        }
+        */
 
         faces = new TerrainFace[6];
 
@@ -130,27 +145,3 @@ public class Planet : MonoBehaviour
         }
     }
 }
-
-/*
-    public class PlanetShapeSettings
-    {
-        public string DataID = "";
-        public float planetRadius = 1f;
-        public NoiseLayer[] noiseLayers;
-
-        [System.Serializable]
-        public class NoiseLayer
-        {
-            public bool enabled = true;
-            public bool useFirstLayerAsMask;
-            public NoiseSettings noiseSettings;
-        }
-    }
-
-    public class PlanetColorSettings
-    {
-        public string DataID = "";
-        public Material planetMaterial;
-        public Gradient gradient;
-    }
-*/

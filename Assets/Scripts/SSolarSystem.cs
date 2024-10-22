@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GameManager : MonoBehaviour
+public class SSolarSystem : MonoBehaviour
 {
-    public static GameManager _Instance;
+    public static SSolarSystem _Instance;
 
     [Header("Generation Settings")]
     [SerializeField] private int mNumberOfRandomPlanets = 4;
@@ -15,6 +15,9 @@ public class GameManager : MonoBehaviour
     public List<Planet> CurrentPlanets = new List<Planet>();
 
     public void AddPlanet(Planet planetToAdd) { CurrentPlanets.Add(planetToAdd); }
+
+    public ColorSettings[] GetColorSettingData() { return mColorSettingData; }
+    public ShapeSettings[] GetShapeSettingData() {return mShapeSettingData; }
 
     private void Start()
     {
@@ -41,7 +44,7 @@ public class GameManager : MonoBehaviour
             planetMaterial.shader = PlanetShader;
             GameObject newPlanet = new GameObject();
             newPlanet.AddComponent<Planet>();
-            
+
             Planet planetData = newPlanet.GetComponent<Planet>();
             planetData.resolution = 250;
             planetData.noiseCoordinate = new Vector3(Random.Range(0, 10), Random.Range(0, 10), Random.Range(0, 10));
@@ -49,10 +52,8 @@ public class GameManager : MonoBehaviour
             planetData.colorSettings = mColorSettingData[typeIndex];
             planetData.shapeSettings = mShapeSettingData[typeIndex];
             planetData.colorSettings.planetMaterial = planetMaterial;
-            
+
             CurrentPlanets.Add(planetData);
         }
-
-        //Constant Planets
     }
 }

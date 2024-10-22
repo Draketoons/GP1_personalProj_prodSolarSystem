@@ -7,6 +7,11 @@ public class OrbitalNode : MonoBehaviour
     public Vector3 rotationDirection;
     public bool isCenterNode = false;
 
+    public void SpawnPlanet()
+    {
+
+    }
+
     void FixedUpdate()
     {
         if (!isCenterNode && nodeTransform != null)
