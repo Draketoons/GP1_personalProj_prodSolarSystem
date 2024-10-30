@@ -38,7 +38,10 @@ public class Planet : MonoBehaviour
 
     private void Start()
     {
-        GeneratePlanet();
+        if (!updateOnValidate)
+        {
+            GeneratePlanet();
+        }
     }
 
     private void OnDrawGizmos()
@@ -64,18 +67,6 @@ public class Planet : MonoBehaviour
             meshFilters = new MeshFilter[6];
         }
 
-        /*
-        if (atmosphere == null)
-        {
-            GameObject atmosphereObj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            atmosphereObj.transform.position = transform.position;
-            atmosphereObj.transform.parent = transform;
-            atmosphere = atmosphereObj.AddComponent<SAtmosphere>();
-            Material atmosphereMat = new Material(Shader.Find("Standard"));
-            atmosphereMat.shader = Shader.Find("Planet_Atmosphere");
-        }
-        */
-
         faces = new TerrainFace[6];
 
         Vector3[] directions = {Vector3.up , Vector3.down, Vector3.left, Vector3.right, Vector3.forward, Vector3.back};
@@ -85,6 +76,7 @@ public class Planet : MonoBehaviour
             if ( meshFilters[i] == null)
             {
                 GameObject meshObj = new GameObject("terrainFace");
+                meshObj.transform.position = transform.position;
                 MeshCollider meshCollider = meshObj.AddComponent<MeshCollider>();
                 meshObj.transform.parent = transform;
 

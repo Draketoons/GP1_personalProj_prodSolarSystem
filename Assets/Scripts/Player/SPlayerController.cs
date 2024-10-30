@@ -34,10 +34,7 @@ public class SPlayerController : MonoBehaviour
             rB.AddForce(orientation.transform.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;
         }
-    }
 
-    private void FixedUpdate()
-    {
         float vertical = Input.GetAxis("Vertical");
         rB.AddForce(orientation.transform.forward.normalized * vertical * moveSpeed * Time.deltaTime, ForceMode.Impulse);
         float Horizontal = Input.GetAxis("Horizontal");
