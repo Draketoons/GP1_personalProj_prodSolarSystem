@@ -6,6 +6,11 @@ public class SAtmosphere : MonoBehaviour
     public Transform starPosition;
     public Material atmosphereMat;
 
+    private void Awake()
+    {
+        atmosphereMat = GetComponent<Renderer>().sharedMaterial;
+    }
+
     private void FixedUpdate()
     {
         Vector3 sunDirection = starPosition.position - transform.position;

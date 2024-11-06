@@ -131,7 +131,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _Atmosphere_Color: {r: 0, g: 0.23965788, b: 1, a: 0}
-    - _Atmosphere_Direction: {r: 0, g: 0, b: 1, a: 0}
+    - _Atmosphere_Direction: {r: -0.591867, g: 0, b: 0.386445, a: 0}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

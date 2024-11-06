@@ -9,6 +9,7 @@ public class SSolarSystem : MonoBehaviour
     [SerializeField] private int mNumberOfRandomPlanets = 4;
     [SerializeField] public ColorSettings[] mColorSettingData;
     [SerializeField] public ShapeSettings[] mShapeSettingData;
+    [SerializeField] public GameObject[] mAtmospheres;
     [SerializeField] private Vector3 systemRotationDirection;
     public Shader PlanetShader;
 
@@ -34,9 +35,11 @@ public class SSolarSystem : MonoBehaviour
             newCenterNode.AddComponent<OrbitalNode>();
             newCenterNode.transform.position = transform.position;
             OrbitalNode newNodeData = newCenterNode.GetComponent<OrbitalNode>();
+            newNodeData.systemCenter = this.transform;
             newNodeData.isCenterNode = true;
             newNodeData.mColorSettingData = mColorSettingData;
             newNodeData.mShapeSettingData = mShapeSettingData;
+            newNodeData.mAtmospheres = mAtmospheres;
             newNodeData.PlanetShader = PlanetShader;
             newNodeData.rotationSpeed = Random.Range(1, 6);
             newNodeData.rotationDirection = systemRotationDirection;
