@@ -1,7 +1,6 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using TMPro;
 
 public class Planet : MonoBehaviour
 {
@@ -10,6 +9,7 @@ public class Planet : MonoBehaviour
     [Header("Planet Settings")]
     public int resolution = 10;
     public Vector3 noiseCoordinate;
+    public float planetRadius = 1f;
     public bool updateOnValidate = false;
     public float gravityStrength = 100;
     public float SOIDistance;
@@ -27,13 +27,20 @@ public class Planet : MonoBehaviour
     SAtmosphere atmosphere;
     MeshFilter[] meshFilters;
     TerrainFace[] faces;
+    TextMeshProUGUI debugText;
 
     private void OnValidate()
     {
         if (updateOnValidate)
         {
+            debugText = GameObject.FindGameObjectWithTag("DebugText").GetComponent<TextMeshProUGUI>();
             GeneratePlanet();
         }
+    }
+
+    private void Awake()
+    {
+        debugText = GameObject.FindGameObjectWithTag("DebugText").GetComponent<TextMeshProUGUI>();
     }
 
     private void Start()
@@ -111,7 +118,7 @@ public class Planet : MonoBehaviour
         {
             if (meshFilters[i].gameObject.activeSelf)
             {
-                faces[i].ConstructMesh();
+                faces[i].ConstructMesh(this);
             }
         }
 

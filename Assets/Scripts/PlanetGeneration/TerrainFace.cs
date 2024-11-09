@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class TerrainFace
@@ -21,7 +22,7 @@ public class TerrainFace
         axisB = Vector3.Cross(localUp, axisA);
     }
 
-    public void ConstructMesh()
+    public void ConstructMesh(Planet planet)
     {
         Vector3[] verts = new Vector3[resolution * resolution];
         int[] tris = new int[(resolution - 1) * (resolution - 1) * 6];
@@ -36,7 +37,7 @@ public class TerrainFace
                 Vector2 percent = new Vector2(x,y) / (resolution - 1);
                 Vector3 pointOnUnitCube = localUp + (percent.x - 0.5f) * 2 * axisA + (percent.y - 0.5f) * 2 * axisB;
                 Vector3 pointOnUnitSphere = pointOnUnitCube.normalized;
-                verts[i] = generator.CalcPointOnPlanet(pointOnUnitSphere);
+                verts[i] = generator.CalcPointOnPlanet(pointOnUnitSphere, planet);
 
                 if(x != resolution - 1 && y != resolution - 1)
                 {

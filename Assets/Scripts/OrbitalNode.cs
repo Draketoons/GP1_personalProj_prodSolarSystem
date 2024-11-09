@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class OrbitalNode : MonoBehaviour
@@ -7,6 +8,7 @@ public class OrbitalNode : MonoBehaviour
     public Vector3 rotationDirection;
     public bool isCenterNode = false;
     public Transform systemCenter;
+    public SSolarSystem solarSystem;
 
     [SerializeField] public ColorSettings[] mColorSettingData;
     [SerializeField] public ShapeSettings[] mShapeSettingData;
@@ -14,6 +16,12 @@ public class OrbitalNode : MonoBehaviour
     public Shader PlanetShader;
 
     private float distanceFromSun = 0.0f;
+    private TextMeshProUGUI DebugText;
+
+    private void Awake()
+    {
+        DebugText = GameObject.FindGameObjectWithTag("DebugText").GetComponent<TextMeshProUGUI>();
+    }
 
     private void Start()
     {
@@ -21,6 +29,12 @@ public class OrbitalNode : MonoBehaviour
         {
             GameObject newNode = new GameObject("Orbit Node");
             GameObject newNodeTransform = new GameObject("Transform Node");
+            /*
+            GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            obj.transform.position = newNode.transform.position;
+            obj.transform.parent = newNode.transform;
+            obj.transform.localScale = new Vector3(900, 900, 900);
+            */
             newNode.transform.position = new Vector3(transform.position.x + (Random.Range(3000, 20000)), transform.position.y, transform.position.z);
             newNodeTransform.transform.position = newNode.transform.position;
             nodeTransform = newNodeTransform.transform;
@@ -36,6 +50,7 @@ public class OrbitalNode : MonoBehaviour
             childNodeData.mShapeSettingData = mShapeSettingData;
             childNodeData.mAtmospheres = mAtmospheres;
             childNodeData.PlanetShader = PlanetShader;
+            solarSystem.GetPlanetList().Add(newNode);
         }
         if (!isCenterNode)
         {
@@ -45,15 +60,20 @@ public class OrbitalNode : MonoBehaviour
 
     public void SpawnPlanet()
     {
+        DebugText.text = "Spawning planet";
         int typeIndex = Random.Range(0, mShapeSettingData.Length);
-        Material planetMaterial = new Material(Shader.Find("Standard"));
-        planetMaterial.shader = PlanetShader;
-        GameObject newPlanet = this.gameObject;
+        DebugText.text = "Picked Type Index: " + typeIndex;
+        Material planetMaterial = new Material(PlanetShader);
+        DebugText.text = "Material Added";
+        DebugText.text = "Shader Added";
+        GameObject newPlanet = gameObject;
         newPlanet.transform.position = transform.position;
+        DebugText.text = "Planet Component Added";
         newPlanet.AddComponent<Planet>();
 
         Planet planetData = newPlanet.GetComponent<Planet>();
         planetData.resolution = 250;
+        planetData.planetRadius = Random.Range(100, 601);
         planetData.noiseCoordinate = new Vector3(Random.Range(0, 10), Random.Range(0, 10), Random.Range(0, 10));
 
         planetData.colorSettings = mColorSettingData[typeIndex];
@@ -64,6 +84,7 @@ public class OrbitalNode : MonoBehaviour
         Atmosphere.transform.position = newPlanet.transform.position;
         SAtmosphere atmosphereData = Atmosphere.GetComponent<SAtmosphere>();
         atmosphereData.starPosition = systemCenter;
+        atmosphereData.planet = planetData;
     }
 
     void FixedUpdate()

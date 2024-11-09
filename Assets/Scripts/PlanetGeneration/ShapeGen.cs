@@ -1,4 +1,3 @@
-using Palmmedia.ReportGenerator.Core;
 using UnityEngine;
 
 public class ShapeGen
@@ -19,7 +18,7 @@ public class ShapeGen
         elevMinMax = new MinMax();
     }
 
-    public Vector3 CalcPointOnPlanet(Vector3 pointOnUnitSphere)
+    public Vector3 CalcPointOnPlanet(Vector3 pointOnUnitSphere, Planet planet)
     {
         float firstLayerV = 0;
         float elevation = 0;
@@ -41,7 +40,7 @@ public class ShapeGen
                 elevation += noiseFilters[i].Evaluate(pointOnUnitSphere) * mask;
             }
         }
-        elevation = shapeSettings.planetRadius * (1 + elevation);
+        elevation = planet.planetRadius * (1 + elevation);
         elevMinMax.AddValue(elevation);
         return pointOnUnitSphere * elevation;
     }
